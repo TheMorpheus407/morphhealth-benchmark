@@ -1,0 +1,17 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    invalid_annotation_target: ignore
+
+lints:
+  rules:
+    avoid_print: false
+    prefer_final_locals: true
+    unnecessary_this: true
+    unused_import: true
+    unused_local_variable: true
+    dead_code: true
+    use_build_context_synchronously: false

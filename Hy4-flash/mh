@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Local JSON-lines maintenance access to MorphHealth.
+# Runs the very same Dart core that the Android application uses.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec dart "$ROOT/app/tool/mh.dart" "$@"
