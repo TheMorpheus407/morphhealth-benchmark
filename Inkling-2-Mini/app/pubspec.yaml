@@ -1,0 +1,27 @@
+name: morphhealth
+description: "MorphHealth – lokale Ernährungs-, Zyklus-, Gewichts- und Symptom-App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  cryptography: ^2.7.0
+  http: ^1.2.0
+  intl: ^0.20.2
+  uuid: ^4.5.3
+  flutter_secure_storage: ^9.2.4
+  file_picker: ^8.1.2
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

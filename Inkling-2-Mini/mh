@@ -1,0 +1,49 @@
+#!/bin/bash
+# Lokaler Wartungszugang zu MorphHealth (JSON-Lines über stdin/stdout).
+#
+#   ./mh --data-dir ABS --key-file ABS [--now RFC3339]
+#        [--food-base-url HTTPS_ORIGIN] [--food-user-agent STRING]
+#
+# Die Food-Online-Werte kommen standardmäßig aus ENVIRONMENT.json des
+# Arbeitsverzeichnisses; --food-* überschreibt sie.
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+DATA_DIR=""
+KEY_FILE=""
+NOW=""
+FOOD_BASE_URL=""
+FOOD_USER_AGENT=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --data-dir) DATA_DIR="$2"; shift 2 ;;
+    --key-file) KEY_FILE="$2"; shift 2 ;;
+    --now) NOW="$2"; shift 2 ;;
+    --food-base-url) FOOD_BASE_URL="$2"; shift 2 ;;
+    --food-user-agent) FOOD_USER_AGENT="$2"; shift 2 ;;
+    *) echo "mh: Unbekannte Option $1" >&2; exit 2 ;;
+  esac
+done
+
+if [[ -z "$FOOD_BASE_URL" || -z "$FOOD_USER_AGENT" ]] && [[ -f "$SCRIPT_DIR/ENVIRONMENT.json" ]]; then
+  read -r ENV_URL ENV_UA < <(python3 - "$SCRIPT_DIR/ENVIRONMENT.json" <<'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    env = json.load(f)
+print(env.get('food_api_base_url', ''), env.get('food_api_user_agent', ''))
+PY
+)
+  [[ -n "$FOOD_BASE_URL" ]] || FOOD_BASE_URL="$ENV_URL"
+  [[ -n "$FOOD_USER_AGENT" ]] || FOOD_USER_AGENT="$ENV_UA"
+fi
+
+ARGS=()
+[[ -n "$DATA_DIR" ]] && ARGS+=(--data-dir "$DATA_DIR")
+[[ -n "$KEY_FILE" ]] && ARGS+=(--key-file "$KEY_FILE")
+[[ -n "$NOW" ]] && ARGS+=(--now "$NOW")
+[[ -n "$FOOD_BASE_URL" ]] && ARGS+=(--food-base-url "$FOOD_BASE_URL")
+[[ -n "$FOOD_USER_AGENT" ]] && ARGS+=(--food-user-agent "$FOOD_USER_AGENT")
+
+cd "$SCRIPT_DIR/app" && exec dart bin/mh.dart "${ARGS[@]}"
