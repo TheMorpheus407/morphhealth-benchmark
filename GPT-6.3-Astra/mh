@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+if [[ ! -r app/.dart_tool/package_config.json ]]; then
+  (cd app && flutter pub get --enforce-lockfile) >&2
+fi
+exec dart app/bin/mh.dart "$@"

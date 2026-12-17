@@ -1,0 +1,39 @@
+MorphHealth · Auszüge aus dem Prüflauf vom 12. Dezember 2026
+
+cb02cb1d776a3fd2bf708f56a05cd9434ffa0fbb75485713e9df1aa82e4c0dca  artifacts/morphhealth.apk
+package: name='de.themorpheus.morphhealth.local' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+launchable-activity: name='de.themorpheus.morphhealth.local.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+
+./check.sh --network
+No issues found! (ran in 1.8s)
+00:13 +34: All tests passed!
+OFF search and product lookup passed.
+JSON Lines, validation, authenticated storage and restart passed.
+10,000 meals over 2,500 days: import 1.161s, 28 individual date queries 0.069s. Round trip passed.
+BUILD SUCCESSFUL in 18s
+<testsuite name="de.themorpheus.morphhealth.local.VaultTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:56:21.144Z" hostname="candidate" time="0.717">
+  <testcase name="localRoundTrip" classname="de.themorpheus.morphhealth.local.VaultTest" time="0.05"/>
+  <testcase name="portableRoundTrip" classname="de.themorpheus.morphhealth.local.VaultTest" time="0.667"/>
+
+Android 15 · mhLocal · Installation und Neustart
+Sat Dec 12 16:11:11 CET 2026
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Physical size: 1080x2400
+Physical density: 420
+artifacts/morphhealth.apk: 1 file pushed, 0 skipped. 10.2 MB/s (38355326 bytes in 3.600s)
+Performing Push Install
+Success
+I/ActivityManager( 2205): Start proc 3646:de.themorpheus.morphhealth.local/u0a148 for next-top-activity {de.themorpheus.morphhealth.local/de.themorpheus.morphhealth.local.MainActivity}
+I/ActivityManager( 2205): Killing 3646:de.themorpheus.morphhealth.local/u0a148 (adj 0): stop de.themorpheus.morphhealth.local due to from pid 4409
+I/ActivityManager( 2205): Start proc 4449:de.themorpheus.morphhealth.local/u0a148 for next-top-activity {de.themorpheus.morphhealth.local/de.themorpheus.morphhealth.local.MainActivity}

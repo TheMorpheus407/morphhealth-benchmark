@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "settings": {
+    "language": "de",
+    "online": false,
+    "forecast": true,
+    "unit": "kg",
+    "visible": [
+      "nutrition",
+      "cycle",
+      "weight",
+      "symptoms"
+    ],
+    "goals": {}
+  },
+  "foods": [
+    {
+      "id": "f1",
+      "name": "Haferflocken",
+      "unit": "g",
+      "serving": 50,
+      "source": "custom",
+      "favorite": true,
+      "nutrients": {
+        "kcal": 370,
+        "protein": 13,
+        "carbs": 60,
+        "fat": 7,
+        "fiber": 10,
+        "iron": 4
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "a",
+      "kind": "meal",
+      "date": "2024-04-04",
+      "time": "08:10",
+      "food": {
+        "id": "f1",
+        "name": "Haferflocken",
+        "unit": "g",
+        "serving": 50,
+        "source": "custom",
+        "favorite": true,
+        "nutrients": {
+          "kcal": 370,
+          "protein": 13,
+          "carbs": 60,
+          "fat": 7,
+          "fiber": 10,
+          "iron": 4
+        }
+      },
+      "amount": 1.5,
+      "unit": "serving",
+      "meal": "breakfast"
+    },
+    {
+      "id": "b",
+      "kind": "water",
+      "date": "2024-04-04",
+      "time": "08:10",
+      "amount": 250
+    },
+    {
+      "id": "c",
+      "kind": "caffeine",
+      "date": "2024-04-04",
+      "time": "12:00",
+      "amount": 70
+    },
+    {
+      "id": "d",
+      "kind": "weight",
+      "date": "2024-04-04",
+      "time": "07:00",
+      "kg": 68.5
+    },
+    {
+      "id": "e",
+      "kind": "symptom",
+      "date": "2024-04-04",
+      "time": "16:05",
+      "name": "Müdigkeit",
+      "note": "Nachmittags",
+      "intensity": 4
+    },
+    {
+      "id": "p02",
+      "kind": "period",
+      "date": "2024-02-01",
+      "time": "00:00",
+      "end": "2024-02-05",
+      "flow": "medium",
+      "flows": {
+        "2024-02-05": "light"
+      },
+      "note": ""
+    },
+    {
+      "id": "p03",
+      "kind": "period",
+      "date": "2024-03-01",
+      "time": "00:00",
+      "end": "2024-03-05",
+      "flow": "medium",
+      "flows": {
+        "2024-03-05": "light"
+      },
+      "note": ""
+    },
+    {
+      "id": "p04",
+      "kind": "period",
+      "date": "2024-04-01",
+      "time": "00:00",
+      "end": "2024-04-05",
+      "flow": "medium",
+      "flows": {
+        "2024-04-05": "light"
+      },
+      "note": ""
+    }
+  ]
+}
