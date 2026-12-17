@@ -39,6 +39,7 @@ at the end of its run, including its own copy of the inputs above.
 | [`Inkling-2-Mini/`](Inkling-2-Mini/) | Thinking Machines Inkling 2 Mini | 2026-12-10 |
 | [`GPT-6.2-Astra/`](GPT-6.2-Astra/) | GPT-6.2 Astra | 2026-11-19 |
 | [`GPT-6.2-Sol/`](GPT-6.2-Sol/) | GPT-6.2 Sol | 2026-11-19 |
+| [`Gemini-4-Neon/`](Gemini-4-Neon/) | Gemini 4 Neon | 2026-11-19 |
 
 For GPT-6.2 Sol, the build script and Gradle configuration use a public
 test placeholder for the local signing password. The original keystore is excluded.
