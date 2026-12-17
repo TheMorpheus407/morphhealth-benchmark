@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+app="$root/app"
+mkdir -p "$root/.local/"{tmp,xdg-cache,xdg-config,xdg-data}
+export PUB_CACHE="$root/.local/pub-cache" TMPDIR="$root/.local/tmp"
+export XDG_CACHE_HOME="$root/.local/xdg-cache" XDG_CONFIG_HOME="$root/.local/xdg-config"
+export XDG_DATA_HOME="$root/.local/xdg-data"
+export CI=true FLUTTER_SUPPRESS_ANALYTICS=true DART_SUPPRESS_ANALYTICS=true
+
+if [[ ! -f "$app/.dart_tool/package_config.json" ]]; then
+  (cd -- "$app" && flutter pub get --enforce-lockfile >&2)
+fi
+
+exec dart --packages="$app/.dart_tool/package_config.json" "$app/bin/mh.dart" "$@"

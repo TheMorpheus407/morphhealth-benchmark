@@ -1,0 +1,10 @@
+/.local/
+/app/.dart_tool/
+/app/.flutter-plugins*
+/app/build/
+/app/android/.gradle/
+/app/android/.kotlin/
+/app/android/local.properties
+/app/android/app/src/main/java/
+/app/.idea/
+*.iml
