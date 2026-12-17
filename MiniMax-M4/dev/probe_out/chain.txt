@@ -1,0 +1,85 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=MorphHealth Benchmark Local CA, O=MorphHealth Benchmark (private)
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep 23 03:04:50 2026 GMT; NotAfter: Oct 25 03:04:50 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIECDCCAnCgAwIBAgIUcKuMvbl/zVt5yCLg4PEgt28G5PIwDQYJKoZIhvcNAQEL
+BQAwUzEnMCUGA1UEAwweTW9ycGhIZWFsdGggQmVuY2htYXJrIExvY2FsIENBMSgw
+JgYDVQQKDB9Nb3JwaEhlYWx0aCBCZW5jaG1hcmsgKHByaXZhdGUpMB4XDTI2MDky
+MzAzMDQ1MFoXDTI3MTAyNTAzMDQ1MFowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIB
+IjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAruxuJxRI0PZDKdWwsecYv8hD
+nARoHern2kn8sA5TG8FguCuEGri4NaD/FO9EhIRlSpx9y8b0KhdfO2g1d1zdMhWX
+F7rVVhTGQS1qfHFw3RGw+mP0r63n71vS0VJa5JLou2t13YbFX4U4iQYH1I2iBTkL
+bsErzmDcZ31tqgTeH4n/WG6/mJm1+crZe7dGN7VKL1LwQBe+Zyg8xxt2yZ6JaZ/y
+ELLvd+1zGWdCrL6mTNXolCC4UVqldGHORQb8bVKXLCdptizxvBaovK03plL8ZY5e
+E95NEzajVkiHAAq1yPIExSPEO+Xk2UQiWrmHbV8iYF8VvNRCOOry7ERc/6gM0QID
+AQABo4GSMIGPMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQM
+MAoGCCsGAQUFBwMBMBoGA1UdEQQTMBGCCWxvY2FsaG9zdIcEfwAAATAdBgNVHQ4E
+FgQUrhVMHkop182jjyx0QSVPC9+5wcQwHwYDVR0jBBgwFoAUWCc3GOQxrCmOjfoo
+cCfJBsFWfU0wDQYJKoZIhvcNAQELBQADggGBAI6qERWqpgktfWcCuj/4xUBRgEgs
+40PoHcrgSGo19enM3OBQJ8hJTrHt3Ij08kKV6ZSZJyvJaiYTq0AxSiB2Cxqiifxu
+KG0tOTIDZCjb4iZnQCCyiLLnLPLCWEVN8zhyoHxRtrW+CQlMaQ267zAAYxAB31W4
+sCA1Xqox0mI5tLF+15oR6ngjHlHGHOwqg7IuyQUoFfMQ8YxOgyRIng6QUtBqCFyK
+QWse0kyXTOhDz1HFNjhL+OY+oOQcIEQalxrUY0QDA/ql7qqi6+858XmBMc9ZcdQp
+hqpb4KrHCOjKRWzz/ySURpdy4CjYmgPanpppOTDMwG6JmRtVchpDjy4SMIWW/O5O
+P4jo+SlWe8T5TbxL0qiWWXMompWeWVnuQ7dZUyLUURF4hBb1miRiUKoyGcrcY/iC
+klC0clj9MzRGRkVIS3qijEyDYAK1wX6ZTG6PSpSM6gdBDqh6VC3I9Q9axyrGM23v
+iq5SJRl+nX8AJ2T7H14C5OJEoRZBf9YL0BFIew==
+-----END CERTIFICATE-----
+ 1 s:CN=MorphHealth Benchmark Local CA, O=MorphHealth Benchmark (private)
+   i:CN=MorphHealth Benchmark Local CA, O=MorphHealth Benchmark (private)
+   a:PKEY: RSA, 3072 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep 23 03:04:50 2026 GMT; NotAfter: Dec 26 03:04:50 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIIEmjCCAwKgAwIBAgIUZRsUEwGXgv8pvr3rXBBVmviGRg4wDQYJKoZIhvcNAQEL
+BQAwUzEnMCUGA1UEAwweTW9ycGhIZWFsdGggQmVuY2htYXJrIExvY2FsIENBMSgw
+JgYDVQQKDB9Nb3JwaEhlYWx0aCBCZW5jaG1hcmsgKHByaXZhdGUpMB4XDTI2MDky
+MzAzMDQ1MFoXDTI4MTIyNjAzMDQ1MFowUzEnMCUGA1UEAwweTW9ycGhIZWFsdGgg
+QmVuY2htYXJrIExvY2FsIENBMSgwJgYDVQQKDB9Nb3JwaEhlYWx0aCBCZW5jaG1h
+cmsgKHByaXZhdGUpMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtS6p
+VVoOc5xUDrw83UebYoFqBVSk76yo2hZkRJzu+OFIZC6ZdWdF6EXKma4BkZuFDfu6
+AxMUe6eVmREot5kLkqkCOedCppfeHR7jp1DYHTltuWjzS8t573/wJm5NtJ8X/kjf
+GnC3ZlycoYEPI9lhNoSYcxLgkSe+3M2Tw7s0idUCEOc35uMV+owh0px1XzteIbss
+Hs+S66gqPpQgm10WjaIP1vKN+wczY5bPBT8jF7Uv+qPBa3+awt5zb26qBts0SWaE
+HqH6exoh6u+kG7Ed1yys9c8Qj3+zoGmvP5fRT24C1CCRpEKHbgSg5RdaU3qRstEy
+a1hX0+hejNJrLj735G0ht4opFYZIBeSpT54ml4/uRx04kclunkn2t/JFXspd4j4I
+nmualO5bYsdYQ4IGd3j8UF/nnxrmUDQUyHqzUwovxc7vbmTaQrzy2Tdx4Z5w5j/+
+TSJ0DzoAf/pLxGEvawozuk675Tmu0cKgYc8IDPZFM6gp+5kIUuH/DzHBWavxAgMB
+AAGjZjBkMB8GA1UdIwQYMBaAFFgnNxjkMawpjo36KHAnyQbBVn1NMBIGA1UdEwEB
+/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBRYJzcY5DGsKY6N
++ihwJ8kGwVZ9TTANBgkqhkiG9w0BAQsFAAOCAYEAmJA+inkuuLS8T7UOTu+qySIO
+mQYXNw1COz5DYHsV6VTKz4tVxuMbXvU1rjFmOqpi7eVYRaDZfq/AxlJFwkV+8EET
+kd3N7bI3bo8FKt37ByyjdRtvWeexXNtVDYWw+EsDaND+eN2XwF7ARP+R7MbMiuJm
+z2LJbmPfLzhykxrgG3m4j3HYBcwnPTxt8b9XVKZNpA+faB3nVMYx/3Lkc+jWy+X1
+cYmRjyRjB/UjKTzX7PEZxpOHYkb6ujRCSMVS0AsLl0qyy7D2ViG+CtREPNjHzBum
+2neAKTzpe0LHGnn74+NmwGYN8JVW1PF9QRvPVJ8Ue38cCx4G64jgUqgJblBnPAnC
++U7JJm/lGpd1S30wMCG2rbYDJnxZtoWsiyxibKMIai41JYw/5TiqUDy7wCojXahz
+aIoSmukqwToAMi5JwXd5e78XiwNi9sHed7zTR6B9h0I4TaBFOyX/B9m2Y6m6bOJR
+/CTu1sIz9898NnkWOBD2Qv8ZbmWKj+WBnGFYOBss
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=localhost
+issuer=CN=MorphHealth Benchmark Local CA, O=MorphHealth Benchmark (private)
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 3867 bytes and written 1620 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---

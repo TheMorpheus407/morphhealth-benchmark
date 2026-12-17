@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Lokaler Starter des Wartungszugangs von MorphHealth (SPEC.md, P10).
+#
+#   ./mh --data-dir ABS --key-file ABS [--now RFC3339]
+#        [--food-base-url HTTPS_ORIGIN] [--food-user-agent STRING]
+#
+# Der Starter reicht alle Argumente unveraendert an core/bin/mh.dart weiter.
+# Fehlen --food-base-url oder --food-user-agent, traegt er die Werte aus
+# ENVIRONMENT.json ein: In dieser Umgebung soll ausschliesslich der
+# bereitgestellte Ursprung angesprochen werden, nicht die oeffentliche
+# Open-Food-Facts-API. Ausdruecklich uebergebene Werte haben Vorrang.
+#
+# Auf stdout stehen ausschliesslich die JSON-Lines-Antworten; Hinweise des
+# Starters gehen nach stderr. EOF auf stdin beendet den Prozess.
+
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+CORE="$ROOT/core"
+SCRIPT="$CORE/bin/mh.dart"
+PACKAGES="$CORE/.dart_tool/package_config.json"
+
+if [[ ! -f "$SCRIPT" ]]; then
+  echo "mh: $SCRIPT fehlt." >&2
+  exit 3
+fi
+
+if ! command -v dart >/dev/null 2>&1; then
+  echo "mh: dart wurde nicht gefunden (PATH pruefen)." >&2
+  exit 3
+fi
+
+# Ohne aufgeloeste Abhaengigkeiten laesst sich das Skript nicht starten.
+if [[ ! -f "$PACKAGES" ]]; then
+  echo "mh: Abhaengigkeiten werden aufgeloest (dart pub get in core) ..." >&2
+  (cd "$CORE" && dart pub get >&2)
+fi
+
+has_base=0
+has_agent=0
+for arg in "$@"; do
+  case "$arg" in
+    --food-base-url|--food-base-url=*) has_base=1 ;;
+    --food-user-agent|--food-user-agent=*) has_agent=1 ;;
+  esac
+done
+
+extra=()
+if [[ ( $has_base -eq 0 || $has_agent -eq 0 ) && -r "$ROOT/ENVIRONMENT.json" ]] &&
+   command -v python3 >/dev/null 2>&1; then
+  while IFS=$'\t' read -r key value; do
+    [[ -z "$key" ]] && continue
+    case "$key" in
+      food_api_base_url)
+        if [[ $has_base -eq 0 ]]; then extra+=(--food-base-url "$value"); fi
+        ;;
+      food_api_user_agent)
+        if [[ $has_agent -eq 0 ]]; then extra+=(--food-user-agent "$value"); fi
+        ;;
+    esac
+  done < <(python3 - "$ROOT/ENVIRONMENT.json" <<'PY'
+import json
+import sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        data = json.load(handle)
+except (OSError, ValueError):
+    sys.exit(0)
+
+for key in ("food_api_base_url", "food_api_user_agent"):
+    value = data.get(key)
+    if isinstance(value, str) and value:
+        print(f"{key}\t{value}")
+PY
+  )
+fi
+
+# --packages statt "dart run": kein Aufloesen der Abhaengigkeiten und damit
+# keine Ausgabe auf stdout ausser den Antworten des Zugangs.
+exec dart --packages="$PACKAGES" "$SCRIPT" "$@" "${extra[@]}"

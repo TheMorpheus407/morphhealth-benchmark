@@ -1,0 +1,27 @@
+name: morphhealth
+description: "MorphHealth – Ernährungstagebuch, Periodentracker, Gewicht und Symptome. Lokal, verschlüsselt, ohne Konto."
+publish_to: none
+version: 1.0.0-rc3+3
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: 0.20.2
+  morphhealth_core:
+    path: ../core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/

@@ -1,0 +1,21 @@
+name: morphhealth_core
+description: >-
+  MorphHealth-Kern: Datenmodell, verschlüsselter lokaler Speicher, Nährstofflogik,
+  Zykluseinschätzung, Open-Food-Facts-Anbindung und Wartungszugang (mh).
+  Reines Dart ohne Flutter-Abhängigkeit, damit App und Wartungszugang dieselbe
+  Fachlogik verwenden.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  crypto: ^3.0.8
+  cryptography: ^2.9.0
+  http: ^1.6.0
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.33.0
