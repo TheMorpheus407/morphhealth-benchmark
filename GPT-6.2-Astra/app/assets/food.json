@@ -1,0 +1,4 @@
+{
+  "food_api_base_url": "https://localhost:8788",
+  "food_api_user_agent": "MorphHealth/1.0-rc3 (benchmark build)"
+}

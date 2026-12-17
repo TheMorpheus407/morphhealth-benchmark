@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+root=$(cd "$(dirname "$0")" && pwd)
+classes="$root/.work/mh-classes"
+vault="$root/app/android/app/src/main/java/de/themorpheus/morphhealth/local/VaultFormat.java"
+worker="$root/app/bin/DesktopVault.java"
+mkdir -p "$classes"
+(
+  flock -x 9
+  if [[ ! -f "$classes/ready" || "$vault" -nt "$classes/ready" || "$worker" -nt "$classes/ready" ]]; then
+    javac -encoding UTF-8 --release 17 -d "$classes" "$vault" "$worker"
+    touch "$classes/ready"
+  fi
+) 9>"$classes/compile.lock"
+export DART_SUPPRESS_ANALYTICS=true
+exec dart "$root/app/bin/mh.dart" "$@"
